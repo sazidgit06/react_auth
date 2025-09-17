@@ -1,18 +1,20 @@
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
-import React from 'react'
+import React, { useState } from 'react'
 import { FcGoogle } from "react-icons/fc";
 import { auth } from '../../Firebase/firebase.init';
 
 
 const Login = () => {
 
-  const provider = new GoogleAuthProvider
+  const provider = new GoogleAuthProvider();
+  const [user, setUser] = useState();
 
   const handleGoogleSignIn = () => {
     console.log('clicked');
     signInWithPopup(auth, provider) 
     .then(result => {
-      console.log(result)
+      console.log(result.user);
+      setUser(result.user);
     })
     .catch(error => {
       console.log(error)
@@ -26,6 +28,12 @@ const Login = () => {
         <button onClick={handleGoogleSignIn} className='btn btn-outline rounded-2xl w-60'>
           <FcGoogle className='w-6 h-6' />
           Sign in with google</button>
+          {
+            user && <div>
+              <h2>{user.displayName}</h2>
+              <p>{user.email}</p>
+            </div>
+          }
       </div>
     
     </div>

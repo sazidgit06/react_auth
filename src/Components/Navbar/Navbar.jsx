@@ -1,9 +1,10 @@
-import React from 'react'
+import React, { useState } from 'react'
 import logo from "../../assets/logo.png";
 import img from "../../assets/img.webp";
 import { NavLink } from 'react-router';
 
 const Navbar = () => {
+    const [user, setUser] = useState();
   return (
     <header>
         <nav className='bg-black text-white flex justify-around items-center py-5' >
